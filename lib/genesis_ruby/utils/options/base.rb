@@ -17,7 +17,7 @@ module GenesisRuby
 
         # Dynamic accessors for the hash[keys]
         def method_missing(name, *args)
-          name_string = name.to_s
+          name_string = name.to_s.dup
           if name_string.chomp!('=')
             self[name_string] = args.first
           else
