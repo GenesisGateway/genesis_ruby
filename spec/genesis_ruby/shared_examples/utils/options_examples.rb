@@ -25,6 +25,12 @@ RSpec.shared_examples 'option examples' do
 
       expect { options.method('dynamic') }.to_not raise_exception
     end
+
+    it 'accepts frozen method name' do
+      options.method_missing('dynamic=', 'dynamic_method')
+
+      expect(options.dynamic).to eq('dynamic_method')
+    end
   end
 
   describe 'with undefined dynamic methods' do
